@@ -4,7 +4,7 @@ Aplicación local para Windows 11. Editor oficial de Excalidraw con biblioteca d
 
 ## Abrir
 
-Para usarlo sin herramientas de desarrollo: descarga el ZIP **Trazo-1.1.0-Windows-x64** de [Releases](https://github.com/SecondArsva/Trazo/releases/latest), extrae toda la carpeta en una ubicación donde tengas permiso de escritura y abre el lanzador. Requiere Windows 11 x64 y Edge o Chrome actualizados. No necesita instalar Node, descargar paquetes, acceso de administrador ni conexión a Internet para dibujar. No ejecutes los lanzadores directamente dentro del ZIP.
+Para usarlo sin herramientas de desarrollo: descarga el ZIP **Trazo-1.1.1-Windows-x64** de [Releases](https://github.com/SecondArsva/Trazo/releases/latest), extrae toda la carpeta en una ubicación donde tengas permiso de escritura y abre el lanzador. Requiere Windows 11 x64 y Edge o Chrome actualizados. No necesita instalar Node, descargar paquetes, acceso de administrador ni conexión a Internet para dibujar. No ejecutes los lanzadores directamente dentro del ZIP.
 
 El botón **Code → Download ZIP** de GitHub descarga el código fuente y requiere compilarlo siguiendo la sección Desarrollo. El portable es un archivo adjunto distinto de Releases.
 
