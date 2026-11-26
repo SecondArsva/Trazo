@@ -4,7 +4,7 @@ Aplicación local para Windows 11. Editor oficial de Excalidraw con biblioteca d
 
 ## Abrir
 
-Para usarlo sin herramientas de desarrollo: descarga el ZIP **Trazo-1.0.2-Windows-x64** de [Releases](https://github.com/SecondArsva/Trazo/releases/latest), extrae toda la carpeta en una ubicación donde tengas permiso de escritura y abre el lanzador. Requiere Windows 11 x64 y Edge o Chrome actualizados. No necesita instalar Node, descargar paquetes, acceso de administrador ni conexión a Internet para dibujar. No ejecutes los lanzadores directamente dentro del ZIP.
+Para usarlo sin herramientas de desarrollo: descarga el ZIP **Trazo-1.1.0-Windows-x64** de [Releases](https://github.com/SecondArsva/Trazo/releases/latest), extrae toda la carpeta en una ubicación donde tengas permiso de escritura y abre el lanzador. Requiere Windows 11 x64 y Edge o Chrome actualizados. No necesita instalar Node, descargar paquetes, acceso de administrador ni conexión a Internet para dibujar. No ejecutes los lanzadores directamente dentro del ZIP.
 
 El botón **Code → Download ZIP** de GitHub descarga el código fuente y requiere compilarlo siguiendo la sección Desarrollo. El portable es un archivo adjunto distinto de Releases.
 
@@ -22,6 +22,12 @@ Usa siempre el mismo navegador y perfil y esta misma dirección. No cambies el p
 - Exportar descarga un `.excalidraw` compatible. Ctrl+Mayús+S también lo descarga. El menú del editor conserva exportación PNG/SVG y biblioteca de elementos.
 - Importar en la biblioteca crea otro proyecto. Importar dentro del editor reemplaza el lienzo tras confirmación.
 - Copia de seguridad descarga **todos** los proyectos, imágenes y proyectos en la papelera como JSON. Restaurar copia crea proyectos nuevos, conservando los actuales.
+
+## Elegir colores
+
+En el selector de trazo, relleno o fondo del lienzo, abre **Elegir color** junto al HEX. La barra elige el tono y el área superior ajusta saturación y brillo. Los cambios se previsualizan en la muestra y se aplican al soltar el ratón o la tecla, conservando un paso de deshacer por gesto. Puedes seguir escribiendo HEX o usando las paletas y el cuentagotas.
+
+**Valores RGB** despliega R, G y B (0–255). Enter o salir del campo aplica el valor; las flechas ajustan una unidad y Mayús+flecha, diez. El HEX y RGB se sincronizan. Si un color HEX ya tiene canal alfa, se conserva al ajustar su tono; elegir un color sobre un relleno transparente lo hace visible. La opacidad general de las formas sigue en su control habitual.
 
 ## Dónde se guardan
 
@@ -59,6 +65,10 @@ powershell -NoProfile -File scripts/package-windows.ps1
 El script indica dónde descargar el ZIP oficial de Node 24.22.3 si falta. Comprueba su SHA-256 contra el valor fijado antes de extraerlo. Crea en `releases/` el portable x64 y su archivo `.sha256`. Solo incluye archivos permitidos y los avisos de terceros; nunca copia los datos de `.tools`, escenas, cachés o credenciales. Publica el ZIP y el checksum como adjuntos de una Release. Conserva los avisos de licencia incluidos.
 
 Para contrastar un ZIP descargado, ejecuta `Get-FileHash .\nombre-del-paquete.zip -Algorithm SHA256` y compara con el `.sha256` publicado por el mismo autor. Esto comprueba integridad frente a ese valor, no una firma de código del producto.
+
+## Integración del selector visual
+
+`react-colorful` aporta los controles visuales accesibles y sin dependencias adicionales. El SDK fijado no ofrece un punto público para sustituir su campo de color; `scripts/color-picker-adapter.mjs` adapta con el parser de TypeScript su componente compartido `ColorInput` durante desarrollo y compilación. Conserva el callback real del SDK y sus controles existentes, sin buscar ni interceptar entradas del DOM en ejecución. Las pruebas verifican las distribuciones dev/prod y los tres destinos de color. Si una actualización del SDK cambia esa estructura, la compilación falla explícitamente para revisar la integración.
 
 ## Diseño y licencia
 

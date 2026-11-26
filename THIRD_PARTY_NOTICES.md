@@ -24,4 +24,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+Trazo amplía el componente compartido de entrada de color de Excalidraw durante la compilación mediante scripts/color-picker-adapter.mjs. Conserva las atribuciones de Excalidraw. El selector visual usa react-colorful 5.8.2 (MIT), https://github.com/omgovich/react-colorful; su aviso se conserva en node_modules/react-colorful/LICENSE y se recopila en licenses/ del portable.
+
 Otras dependencias y sus avisos se encuentran en sus respectivos paquetes en node_modules y en licenses/ del portable. Las fuentes mantienen sus licencias propias, documentadas en third_party/. La fuente heredada Liberation del SDK se sustituye en la aplicación compilada por Trazo Sans, derivada de Liberation Sans 2.1.5 bajo OFL-1.1; no se le aplica la licencia MIT de Trazo. Node.js: https://github.com/nodejs/node/blob/main/LICENSE.

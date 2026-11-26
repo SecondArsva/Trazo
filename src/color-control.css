@@ -1,0 +1,28 @@
+.excalidraw .trazo-color-control{width:100%;min-width:0;color:var(--text-primary-color);font-family:inherit}
+.excalidraw .trazo-visual-controls{margin:4px 8px 8px;min-width:0}
+.excalidraw .trazo-color-toggle{width:100%;display:flex;align-items:center;gap:8px;border:1px solid var(--default-border-color);border-radius:7px;background:var(--color-surface-lowest);color:var(--text-primary-color);padding:8px 9px;min-height:34px;font:inherit;font-size:11px;line-height:16px;text-align:left}
+.excalidraw .trazo-color-toggle:hover{background:var(--color-surface-low)}
+.excalidraw .trazo-color-toggle>svg{margin-left:auto;transition:transform .15s}
+.excalidraw .trazo-color-toggle>svg.is-open{transform:rotate(180deg)}
+.excalidraw .trazo-color-preview,.excalidraw .trazo-draft-swatch{width:18px;height:18px;flex-shrink:0;border:1px solid var(--default-border-color);border-radius:5px;box-shadow:inset 0 0 0 1px #ffffff30}
+.excalidraw .trazo-color-panel{padding:11px 0 1px;min-width:0}
+.excalidraw .trazo-color-panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:10px;color:var(--text-secondary-color)}
+.excalidraw .trazo-color-panel .react-colorful{width:100%;height:142px;isolation:isolate;filter:none}
+.excalidraw .trazo-color-panel .react-colorful__saturation{border-radius:7px 7px 0 0;border-bottom-width:8px}
+.excalidraw .trazo-color-panel .react-colorful__hue{height:16px;border-radius:0 0 6px 6px}
+.excalidraw .trazo-color-panel .react-colorful__pointer{width:17px;height:17px;border-width:2px}
+.excalidraw .trazo-color-panel .react-colorful__interactive:focus .react-colorful__pointer{box-shadow:0 0 0 3px #7761d9aa}
+.excalidraw .trazo-color-hint,.excalidraw .trazo-rgb-hint{font-size:9px;line-height:1.5;color:var(--text-secondary-color);margin:8px 0 0}
+.excalidraw .trazo-rgb-details{margin-top:10px;border-top:1px solid var(--default-border-color);padding-top:8px}
+.excalidraw .trazo-rgb-details>summary{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:10px;list-style:none;color:var(--text-primary-color);padding:3px 0}
+.excalidraw .trazo-rgb-details>summary::-webkit-details-marker{display:none}
+.excalidraw .trazo-rgb-details>summary:after{content:'+';margin-left:3px;color:var(--text-secondary-color)}
+.excalidraw .trazo-rgb-details[open]>summary:after{content:'−'}
+.excalidraw .trazo-rgb-details>summary>span{margin-left:auto;font-size:9px;color:var(--text-secondary-color)}
+.excalidraw .trazo-rgb-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.excalidraw .trazo-rgb-channel{display:flex;flex-direction:column;align-items:stretch;gap:4px;font-size:9px;color:var(--text-secondary-color);min-width:0}
+.excalidraw .trazo-rgb-channel>span{padding-left:2px}
+.excalidraw .trazo-rgb-channel>input{display:block;min-width:0;width:100%;box-sizing:border-box;border:1px solid var(--default-border-color);border-radius:5px;background:var(--color-surface-lowest);color:var(--text-primary-color);font:inherit;font-size:12px;line-height:18px;text-align:center;padding:5px 2px}
+.excalidraw .trazo-rgb-channel>input:focus-visible,.excalidraw .trazo-color-toggle:focus-visible,.excalidraw .trazo-rgb-details>summary:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.excalidraw .Island:has(.trazo-color-control){max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+@media(prefers-reduced-motion:reduce){.excalidraw .trazo-color-toggle>svg{transition:none}}

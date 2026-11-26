@@ -1,4 +1,4 @@
-# Revisión para publicación — Trazo 1.0.2
+# Revisión para publicación — Trazo 1.1.0
 
 Fecha: 26 de noviembre de 2026. Alcance: código y scripts del proyecto, dependencias instaladas y contenido del paquete portable Windows x64. No se ha auditado el resto del PC ni realizado un pentest exhaustivo.
 
@@ -8,7 +8,7 @@ No se han encontrado credenciales, tokens, claves privadas ni rutas del perfil p
 
 La primera versión NO estaba lista para distribuir sin cambios. Integraba Excalidraw 0.18.0, afectado por [GHSA-39h7-pwv7-rc3x](https://github.com/excalidraw/excalidraw/security/advisories/GHSA-39h7-pwv7-rc3x), y Vite 6.3.5 con avisos corregidos en versiones posteriores. Se actualizaron a Excalidraw 0.18.1 y Vite 6.4.6 y se fijaron correcciones transitivas de Nanoid, DOMPurify, lodash-es y KaTeX en `pnpm-workspace.yaml` y `pnpm-lock.yaml`.
 
-La consulta final `pnpm audit` al registro público de npm devolvió **0 avisos conocidos** en las 311 dependencias contabilizadas (incluidos desarrollo y opcionales). El detalle local permanece en `.tools/audit-final.json`, fuera de la distribución. Es un resultado a fecha de consulta, no una certificación ni un análisis de todo el código de terceros.
+La consulta final `pnpm audit` al registro público de npm devolvió **0 avisos conocidos** tras añadir react-colorful 5.8.2 (incluidos desarrollo y opcionales). El detalle local permanece en `.tools/audit-colors.json`, fuera de la distribución. Es un resultado a fecha de consulta, no una certificación ni un análisis de todo el código de terceros.
 
 ## Correcciones y comprobaciones
 
@@ -23,7 +23,7 @@ La consulta final `pnpm audit` al registro público de npm devolvió **0 avisos 
 
 ## Pruebas realizadas
 
-Siete pruebas automáticas superadas: integridad y rechazo de copias incompletas; rechazo de escrituras y exposición de fuentes; rutas fuera de raíz; rutas especiales Windows; Host/Origin/subrecursos cross-site y cabeceras; integridad y procedencia de la fuente OFL. TypeScript y compilación de producción correctos.
+Once pruebas automáticas superadas: integridad y rechazo de copias incompletas; rechazo de escrituras y exposición de fuentes; rutas fuera de raíz; rutas especiales Windows; Host/Origin/subrecursos cross-site y cabeceras; integridad y procedencia de la fuente OFL; conversión HEX/RGB, alfa e integración del control en las distribuciones dev/prod del SDK. TypeScript y compilación de producción correctos. No se añaden conexiones de red ni permisos para seleccionar colores.
 
 En Chromium se probó el editor actualizado con la CSP, insertando diagramas Mermaid de flujo y de secuencia sin errores de consola. Se comprobó el arranque/parada del portable extraído en una carpeta nueva, con Node incluido, respuesta HTTP 200 y CSP. Se inspeccionó su lista de archivos: sin proyectos, `.env`, caché, `node_modules`, repositorio Git ni PID del servidor de desarrollo. Se conserva la limitación de que los proyectos pertenecen al perfil y origen del navegador.
 

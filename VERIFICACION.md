@@ -21,3 +21,14 @@ El servidor de prueba quedó detenido tras verificar el lanzador. Para usar la a
 ## Versión pública 1.0.2
 
 Excalidraw 0.18.1, Vite 6.4.6 y resoluciones de seguridad fijadas; auditoría final sin avisos conocidos. Se sustituye la fuente heredada del SDK por Trazo Sans, derivada de Liberation Sans 2.1.5 bajo OFL 1.1. El generador verifica caracteres, métricas horizontales y atribuciones; el hash del archivo servido coincide con la fuente derivada documentada. Se probó texto con caracteres españoles y generación de miniatura en un origen de prueba distinto, sin modificar los proyectos del origen habitual.
+
+## Versión 1.1.0: selección visual de color
+
+- Once pruebas automatizadas superadas. Las nuevas comprueban HEX/RGB y canal alfa, límites RGB, conservación de los callbacks de los tres destinos, adaptación sintáctica del SDK dev/prod y fallo explícito ante un SDK incompatible.
+- Compilación TypeScript/Vite correcta y auditoría de dependencias sin avisos conocidos tras añadir react-colorful 5.8.2.
+- En Chromium, se comprobó el control en trazo, relleno y fondo del lienzo; RGB y HEX sincronizados, Tab sin alterar el color, tono y brillo con flechas, arrastre, transparencia y conservación de alfa. Ejemplos observados: RGB azul 154 sobre #336699 produce #33669a; un ajuste visual sobre #11223380 conserva el sufijo 80.
+- Un cambio de tono en una forma pasó de #88a737 a #66a737 y un único Deshacer restauró #88a737. También se comprobó Deshacer en el fondo del lienzo.
+- Vista en temas claro y oscuro a 1280 × 720. El panel conserva desplazamiento interno cuando paleta y RGB no caben en la ventana.
+- Guardado, reapertura y exportación de la escena de prueba, sin errores de consola. Pruebas realizadas en el puerto 4187, separado de los proyectos habituales.
+- El selector visual muestra la vista previa durante el gesto y aplica el color al terminarlo, evitando guardar un paso de historial por cada movimiento del ratón.
+- Se verificó también el panel visual sobre el SDK de desarrollo en Vite, sin errores de consola. Se preoptimizan sus dependencias React/CommonJS y el adaptador reconoce las URLs con parámetro de versión de la caché.
