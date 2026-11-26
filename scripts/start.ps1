@@ -27,6 +27,7 @@ $listener = Get-NetTCPConnection -LocalAddress '127.0.0.1' -LocalPort 4173 -Stat
 $ownerProcess = Get-CimInstance Win32_Process -Filter "ProcessId = $($listener.OwningProcess)"
 $expectedScript = Join-Path $projectRoot 'scripts\serve.mjs'
 if (-not $ownerProcess -or $ownerProcess.Name -ne 'node.exe' -or -not $ownerProcess.CommandLine.Contains('"' + $expectedScript + '"') -or $ownerProcess.ExecutablePath -ne $nodeExecutable) {
-  throw 'El puerto 4173 pertenece a otro proceso o a otra copia de Trazo. No se abrira su pagina.'
+  $ownerDetails = if ($ownerProcess -and $ownerProcess.ExecutablePath) { $ownerProcess.ExecutablePath } else { 'Proceso no identificado' }
+  throw "El puerto 4173 ya esta ocupado por: $ownerDetails. Si es otra copia de Trazo, ejecuta Detener Trazo.cmd en la carpeta de esa copia y vuelve a iniciar esta. Cerrar la pestana del navegador no detiene el servidor. Tus proyectos siguen guardados en el navegador."
 }
 if (-not $NoBrowser) { Start-Process 'http://127.0.0.1:4173' }
