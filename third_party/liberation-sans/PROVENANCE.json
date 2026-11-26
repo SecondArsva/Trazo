@@ -1,0 +1,12 @@
+{
+  "upstreamVersion": "2.1.5",
+  "upstreamRelease": "https://github.com/liberationfonts/liberation-fonts/releases/tag/2.1.5",
+  "archiveUrl": "https://github.com/liberationfonts/liberation-fonts/files/7261482/liberation-fonts-ttf-2.1.5.tar.gz",
+  "archiveSha256": "7191c669bf38899f73a2094ed00f7b800553364f90e2637010a69c0e268f25d0",
+  "originalTtfSha256": "76d04c18ea243f426b7de1f3ad208e927008f961dc5945e5aad352d0dfde8ee8",
+  "derivedWoff2Sha256": "37f3f366fcbbe8c0ac70e302ae9459c6e314cf51af4d335fc1d3b470ed08dd6d",
+  "derivativeName": "Trazo Sans",
+  "license": "OFL-1.1",
+  "changes": "Internal family and PostScript names changed; WOFF2 compression. Original character map, glyph metrics and legal attribution records preserved.",
+  "generator": "scripts/prepare-sans-font.py; fonttools 4.69.1; brotli 1.2.1"
+}

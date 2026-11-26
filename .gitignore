@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.tools/
+*.tsbuildinfo
+*.log
+release/
+releases/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.excalidraw
+trazo-copia-*.json
+*.zip
